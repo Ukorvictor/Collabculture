@@ -2,144 +2,21 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ProjectCard } from "@/components/project-card";
 import { members } from "@/app/members/data";
-
-const disciplines = ["ART", "MUSIC", "FILM", "DESIGN", "PHOTOGRAPHY", "FASHION", "WRITING", "MOTION"];
 
 export default function Home() {
   return (
     <div className="overflow-hidden">
-      <section className="event-hero relative isolate min-h-[92vh] overflow-hidden border-b border-[#ff3b24]/25 bg-[#080808]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,rgba(255,55,36,0.16),transparent_23%),linear-gradient(135deg,rgba(0,0,0,0.12),rgba(0,0,0,0.82))]" />
-
-        <div className="mx-auto grid min-h-[92vh] w-full max-w-[1500px] items-center gap-8 px-5 py-10 md:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.75 }}
-            className="relative z-10 max-w-3xl"
-          >
-            <div className="mb-7 inline-flex items-center gap-3 border border-[#ff3b24]/50 bg-[#ff3b24]/10 px-4 py-3 text-[10px] font-bold uppercase tracking-[0.28em] text-[#ff4a34] md:text-xs">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#ff3b24] shadow-[0_0_18px_#ff3b24]" />
-              Featured event · Collab Culture
-            </div>
-
-            <div className="mb-3 flex items-end gap-4">
-              <p className="text-xs font-bold uppercase tracking-[0.42em] text-[#f0ede6]/60">Friday</p>
-              <p className="text-5xl font-black leading-none text-[#ff3b24] md:text-7xl" style={{ fontFamily: "var(--font-display), sans-serif" }}>18</p>
-              <p className="pb-1 text-sm font-bold uppercase tracking-[0.32em] text-[#f0ede6]">December 2026</p>
-            </div>
-
-            <h1 className="max-w-3xl text-[clamp(5.5rem,13vw,11rem)] leading-[0.72] text-[#f0ede6]" style={{ fontFamily: "var(--font-display), sans-serif" }}>
-              <span className="block text-[#ff3b24]">1017</span>
-              <span className="mt-5 block text-[0.38em] tracking-[0.12em]">Collection Release</span>
-            </h1>
-
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-white/10 py-4">
-              <p className="text-xl font-black uppercase tracking-[0.12em] text-[#f0ede6] md:text-2xl">3 PM — 7 PM</p>
-              <span className="hidden h-5 w-px bg-white/20 md:block" />
-              <p className="text-xs uppercase tracking-[0.28em] text-[#ff3b24]">Pop-up · Music · Culture · Garms</p>
-            </div>
-
-            <p className="mt-6 max-w-xl text-base leading-7 text-[#f0ede6]/72 md:text-lg">
-              Join <strong className="text-[#f0ede6]">BLACKSNOW</strong> for an exclusive pop-up celebrating the release of the 1017 Collection—born from individuality, culture and self-expression.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="https://bit.ly/Blacksnow1017"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-3 bg-[#ff3b24] px-6 py-4 text-xs font-black uppercase tracking-[0.24em] text-black transition hover:-translate-y-1 hover:bg-[#ff5945]"
-              >
-                Register now <span aria-hidden="true">↗</span>
-              </a>
-              <a href="#1017-overview" className="inline-flex items-center border border-white/20 px-6 py-4 text-xs font-black uppercase tracking-[0.24em] text-[#f0ede6] transition hover:border-[#ff3b24] hover:text-[#ff3b24]">
-                Explore the event
-              </a>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94, rotate: 2 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{ duration: 0.85, delay: 0.12 }}
-            className="relative z-[1] mx-auto w-full max-w-[580px] lg:justify-self-end"
-          >
-            <div className="absolute -inset-4 rotate-3 border border-[#ff3b24]/35" />
-            <div className="relative aspect-[4/5] overflow-hidden border border-white/10 bg-black shadow-[0_30px_100px_rgba(0,0,0,0.65)]">
-              <Image
-                src="/events/Blacksnow pop up 1.jpeg"
-                alt="BLACKSNOW 1017 Collection Release event poster"
-                fill
-                priority
-                sizes="(max-width: 1024px) 92vw, 580px"
-                className="object-cover"
-              />
-              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/55 to-transparent" />
-            </div>
-            <div className="absolute -bottom-5 -left-3 max-w-[230px] border border-[#ff3b24] bg-[#080808] px-4 py-3 text-[10px] font-black uppercase tracking-[0.18em] text-[#ff3b24] shadow-[8px_8px_0_rgba(255,59,36,0.18)] md:-left-8">
-              Limited pieces available
-            </div>
-          </motion.div>
-        </div>
-
-        <div className="absolute bottom-0 left-0 z-20 w-full overflow-hidden border-t border-[#ff3b24]/50 bg-[#ff3b24] py-2 text-black">
-          <div className="marquee flex gap-8 whitespace-nowrap text-xs font-black uppercase tracking-[0.34em]">
-            {Array.from({ length: 2 }).flatMap(() => ["1017 Collection", "Friday 18 December", "3 PM — 7 PM", "Art · Vibes · Garms", "BLACKSNOW"]).map((item, index) => (
-              <span key={`${item}-${index}`}>{item} <span className="mx-3">✦</span></span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="1017-overview" className="relative overflow-hidden border-b border-white/10 bg-[#f0ede6] text-[#090909]">
-        <div className="mx-auto grid w-full max-w-7xl gap-8 px-6 py-14 lg:grid-cols-[0.8fr_1.2fr] lg:px-8 lg:py-20">
-          <div>
-            <p className="text-xs font-black uppercase tracking-[0.35em] text-[#d82b1d]">The 1017 Experience</p>
-            <h2 className="mt-4 max-w-md text-5xl uppercase leading-[0.88] md:text-7xl" style={{ fontFamily: "var(--font-display), sans-serif" }}>
-              More than a clothing release.
-            </h2>
-          </div>
-          <div className="grid gap-8 md:grid-cols-[1fr_0.75fr]">
-            <div>
-              <p className="max-w-xl text-lg leading-8 text-black/70">
-                Discover limited pieces, connect with creatives and immerse yourself in the world behind the designs. Preview the collection up close and become part of the next chapter of BLACKSNOW.
-              </p>
-              <p className="mt-6 text-2xl font-black uppercase tracking-[0.08em]">This ain&apos;t just clothing. It&apos;s art.</p>
-            </div>
-            <div className="grid content-start gap-3">
-              {["Exclusive 1017 preview", "Limited pieces available", "Music, culture & creative energy", "Meet, connect & celebrate"].map((item) => (
-                <div key={item} className="border-l-2 border-[#d82b1d] pl-4 py-1 text-xs font-bold uppercase tracking-[0.14em]">{item}</div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-white/10 bg-[#090909] py-8">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-          <div className="flex items-center gap-4">
-            <Image src="/events/BLack snow pop up2.jpeg" alt="BLACKSNOW artistic 1017 visual" width={92} height={92} className="h-[92px] w-[92px] object-cover" />
-            <div>
-              <p className="text-xs uppercase tracking-[0.28em] text-[#ff3b24]">Ticket information</p>
-              <p className="mt-2 max-w-xl text-sm text-[#f0ede6]/70">Each person can get a maximum of two tickets.</p>
-            </div>
-          </div>
-          <a href="https://bit.ly/Blacksnow1017" target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-3 border border-[#ff3b24] px-5 py-3 text-xs font-black uppercase tracking-[0.22em] text-[#ff3b24] transition hover:bg-[#ff3b24] hover:text-black">
-            Secure tickets <span>↗</span>
-          </a>
-        </div>
-      </section>
-
-      <section className="border-b border-white/10 bg-black/70 py-3 text-[#C8FF00]">
-        <div className="marquee flex gap-6 whitespace-nowrap text-xs uppercase tracking-[0.45em]">
-          {Array.from({ length: 2 }).flatMap(() => disciplines).map((item, index) => (
-            <span key={`${item}-${index}`} className="opacity-90">{item} /</span>
-          ))}
-        </div>
+      <section className="relative flex min-h-[92vh] items-center justify-center overflow-hidden border-b border-white/10 bg-black">
+        <Image
+          src="/events/Blacksnow pop up 1.jpeg"
+          alt="Blacksnow 1017 Collection Release"
+          fill
+          priority
+          sizes="100vw"
+          className="object-contain"
+        />
       </section>
 
       <section className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-14 lg:grid-cols-[0.95fr_1.05fr] lg:px-8">
